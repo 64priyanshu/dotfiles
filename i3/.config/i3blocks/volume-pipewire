@@ -123,7 +123,10 @@ case "$BLOCK_BUTTON" in
 		SPEAKER_SINK=$(get_speaker_sink)
 		[[ -n "$SPEAKER_SINK" ]] && {
 			pactl set-sink-mute "$SPEAKER_SINK" 0
-			pactl set-sink-volume "$SPEAKER_SINK" "+${AUDIO_DELTA}%"
+			CURRENT_VOL=$(pactl get-sink-volume "$SPEAKER_SINK" | grep -o '[0-9]*%' | head -1 | tr -d '%')
+			NEW_VOL=$((CURRENT_VOL + AUDIO_DELTA))
+			[[ $NEW_VOL -gt 100 ]] && NEW_VOL=100
+			pactl set-sink-volume "$SPEAKER_SINK" "${NEW_VOL}%"
 		} ;;
 	5)
 		SPEAKER_SINK=$(get_speaker_sink)
