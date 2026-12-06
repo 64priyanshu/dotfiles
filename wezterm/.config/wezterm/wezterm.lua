@@ -106,6 +106,9 @@ config.cursor_blink_ease_out = "Constant"
 -- Others
 config.front_end = "OpenGL"
 -- config.webgpu_power_preference = "LowPower"
+-- OR
+--config.front_end = "WebGpu"
+--config.webgpu_power_preference = "HighPerformance"
 config.enable_kitty_graphics = true
 
 -- Keymaps
