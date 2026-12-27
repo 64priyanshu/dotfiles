@@ -279,7 +279,7 @@ bindsym $super+Shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $super+Shift+r restart
 
-# CapsLock indicator
+# CAPSLOCK indicator
 mode "CAPSLOCK" {
 	bindsym Caps_Lock mode "default"
 }
