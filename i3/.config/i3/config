@@ -75,6 +75,8 @@ bindsym $alt+Shift+period exec --no-startup-id systemctl suspend
 # Exit i3 completely (type startx to get back into i3 again)
 bindsym $alt+Shift+e exec --no-startup-id "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 
+# Handle Monitor management with (arandr)
+
 # Start terminal (kitty)
 bindsym $super+Return exec i3-sensible-terminal
 # Start browser (firefox)
