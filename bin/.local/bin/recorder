@@ -39,7 +39,7 @@ screencast() {
 	-framerate "$FRAMERATE" \
 	-s "$(getdim)" \
 	-i "$DISPLAY" \
-	-f alsa -thread_queue_size 1024 -i default \
+	-f alsa -i default \
 	-c:v libx264 \
 	-pix_fmt yuv420p \
 	-crf "$CRF" -preset ultrafast -c:a aac \
