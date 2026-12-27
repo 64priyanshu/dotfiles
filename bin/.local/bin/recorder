@@ -3,16 +3,18 @@
 # Script modified from: https://github.com/LukeSmithxyz/voidrice/blob/master/.local/bin/dmenurecord
 
 # Requires
-# sudo pacman -S ffmpeg
-# sudo pacman -S slop
+# sudo pacman -S ffmpeg slop
 
 # Usage:
 # `$0`: Ask for recording type via rofi
 # `$0 screencast`: Record both audio and screen
 # `$0 video`: Record only screen
+# `$0 videoselected`: Record a selected region of the screen
 # `$0 audio`: Record only audio
+# `$0 webcam`: Record webcam (640x480)
+# `$0 webcamhi`: Record webcam (1280x720)
 # `$0 kill`: Kill existing recording
-#
+
 # If there is already a running instance, user will be prompted to end it.
 
 # Install easyeffects for audio features like supression, equalizer etc.
@@ -65,7 +67,7 @@ video() {
 	-framerate "$FRAMERATE" \
 	-s "$(getdim)" \
 	-i "$DISPLAY" \
-	-c:v libx264 -crf "$CRF" -r "$FRAMERATE" \
+	-c:v libx264 -crf "$CRF" -preset ultrafast -r "$FRAMERATE" \
 	-pix_fmt yuv420p \
 	"$HOME/Videos/videorec/video_$(date +%F_%H-%M-%S).mkv" &
 
@@ -87,8 +89,8 @@ videoselected() {
 		-f x11grab \
 		-framerate "$FRAMERATE" \
 		-video_size "$W"x"$H" \
-		-i :0.0+"$X,$Y" \
-		-c:v libx264 -crf "$CRF" -r "$FRAMERATE" \
+		-i "$DISPLAY+$X,$Y" \
+		-c:v libx264 -crf "$CRF" -preset ultrafast -r "$FRAMERATE" \
 		-pix_fmt yuv420p \
 		"$HOME/Videos/videorec/box_$(date +%F_%H-%M-%S).mkv" &
 
@@ -149,8 +151,10 @@ case "$1" in
 	audio) killrecording; audio;;
 	video) killrecording; video;;
 	*selected) killrecording; videoselected;;
+	webcam) killrecording; webcam;;
+	webcamhi) killrecording; webcamhidef;;
 	kill) killrecording;;
-	*) if [ -f /tmp/recordingpid ]; then
+	*) if [ -f /tmp/recordingpid ] && kill -0 "$(cat /tmp/recordingpid)" 2>/dev/null; then
 		asktoend && exit
 	else
 		askrecording
