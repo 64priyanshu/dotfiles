@@ -75,6 +75,21 @@ bindsym $alt+Shift+period exec --no-startup-id systemctl suspend
 # Exit i3 completely (type startx to get back into i3 again)
 bindsym $alt+Shift+e exec --no-startup-id "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 
+# Manual management of external displays
+set $mode_display Ext Screen (v) VGA ON, (h) HDMI ON, (x) VGA OFF, (y) HDMI OFF
+mode "$mode_display" {
+	bindsym v exec --no-startup-id xrandr --output VGA1 --auto --right-of LVDS1, mode "default"
+	bindsym h exec --no-startup-id xrandr --output HDMI1 --auto --right-of LVDS1, mode "default"
+	bindsym x exec --no-startup-id xrandr --output VGA1 --auto --off, mode "default"
+	bindsym y exec --no-startup-id xrandr --output HDMI1 --auto --off, mode "default"
+
+	# back to normal: Enter or Escape
+	bindsym Return mode "default"
+	bindsym Escape mode "default"
+}
+
+bindsym $alt+Shift+v mode "$mode_display"
+
 # Start terminal (kitty)
 bindsym $super+Return exec i3-sensible-terminal
 # Start browser (firefox)
@@ -95,6 +110,9 @@ bindsym $super+Shift+q kill
 
 # Refocus window
 bindsym $super+Shift+f focus parent, focus child
+
+# Focus urgent window
+bindsym $super+u [urgent=latest] focus
 
 # Key to use screenshot tool (flameshot)
 # ~/Pictures/screenshots/screenshot_%F_%H-%M-%S
@@ -261,6 +279,13 @@ bindsym $super+Shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $super+Shift+r restart
 
+#CapsLock indicator
+mode "CAPSLOCK" {
+	bindsym Caps_Lock mode "default"
+}
+
+bindsym Caps_Lock mode "CAPSLOCK"
+
 # resize window (you can also use the mouse for that)
 mode "resize" {
 	# These bindings trigger as soon as you enter the resize mode
@@ -337,6 +362,9 @@ bar {
 		urgent_workspace     $red      $red      $bg
 	}
 }
+
+# Toggle bar, hide or show
+bindsym $super+Shift+space bar mode toggle
 
 # Disable window title but have borders instead
 # default_border pixel 1
